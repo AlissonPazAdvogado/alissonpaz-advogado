@@ -1,5 +1,5 @@
 # Alisson Paz Advocacia — Site Institucional
-> Última atualização: 2026-12-04 | Base documentada: `origin/main` @ `d9f8a2a`
+> Última atualização: 2026-12-04 | Base documentada: `origin/main` @ `bf54a45`
 
 Este arquivo é **independente de computador**. Não registre aqui caminhos absolutos de nenhuma máquina (Windows, Linux ou nuvem).
 `AGENTS.md` é cópia idêntica deste arquivo: ao alterar um, atualize o outro.
@@ -72,7 +72,7 @@ Observações: o servidor de preview não aplica os cabeçalhos do `vercel.json`
 
 ---
 
-## Arquivos do Projeto (estado de `origin/main` @ `d9f8a2a`)
+## Arquivos do Projeto (estado de `origin/main` @ `bf54a45`)
 
 **Páginas indexáveis** (todas no `sitemap.xml`):
 
