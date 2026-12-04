@@ -65,6 +65,8 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-colunas.webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-colunas-m.webp" media="(max-width: 768px)" fetchpriority="high">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5J4N177RQL"></script>
@@ -372,19 +374,22 @@
       min-height: clamp(460px, calc(100svh - var(--nav-h, 88px)), 820px);
     }
 
-    /* Detalhe de fundo do hero: brasão em traço fino, muito apagado, no
-       espaço livre à direita do texto (só desktop/tablet). */
+    /* Fotografia do hero (desktop/tablet): colunas em luz quente, recortadas
+       à direita do texto e dissolvidas no ônix pela máscara lateral e pelos
+       degradês superior/inferior. Decorativa — o texto nunca fica sobre ela. */
     @media (min-width: 769px) {
       #hero::after {
         content: "";
         position: absolute;
-        top: 50%;
-        right: max(24px, calc((100% - 1200px) / 2));
-        width: min(34vw, 420px);
-        aspect-ratio: 180 / 245;
-        transform: translateY(-46%);
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 20 180 245' fill='none' stroke='%23C2A14E' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M58,52 L182,52 Q196,52 196,66 L196,150 Q196,206 120,252 Q44,206 44,150 L44,66 Q44,52 58,52 Z'/%3E%3Ccircle cx='120' cy='37' r='6.5'/%3E%3Cline x1='120' y1='43.5' x2='120' y2='96'/%3E%3Cline x1='60' y1='96' x2='180' y2='96'/%3E%3Ccircle cx='82' cy='96' r='3.2'/%3E%3Ccircle cx='158' cy='96' r='3.2'/%3E%3Cline x1='82' y1='99.2' x2='82' y2='112'/%3E%3Cline x1='158' y1='99.2' x2='158' y2='112'/%3E%3Cpath d='M82,112 L65,140 Q82,147 99,140 Z'/%3E%3Cpath d='M158,112 L141,140 Q158,147 175,140 Z'/%3E%3Cpath d='M113,98 L113,230 L120,247 L127,230 L127,98'/%3E%3Cline x1='120' y1='100' x2='120' y2='232'/%3E%3C/svg%3E") center / contain no-repeat;
-        opacity: .13;
+        top: 0; right: 0; bottom: 0;
+        width: min(80vw, 1240px);
+        background:
+          linear-gradient(to bottom, rgba(20,17,13,.8) 0, rgba(20,17,13,0) 26%),
+          linear-gradient(to top, var(--dark) 0, rgba(20,17,13,0) 20%),
+          radial-gradient(ellipse 28% 26% at 92% 6%, rgba(20,17,13,.55), rgba(20,17,13,0)),
+          url("assets/img/hero-colunas.webp") 72% 30% / cover no-repeat;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 55%);
+                mask-image: linear-gradient(to right, transparent 0, #000 55%);
         pointer-events: none;
       }
     }
@@ -737,6 +742,72 @@
 
     .dif-visual { position: relative; max-width: 640px; margin-top: 56px; }
 
+    /* Foto do bloco "momento de buscar orientação": sem moldura nem raio —
+       as bordas se dissolvem no fundo ônix (máscara), então a figura faz
+       parte da composição da seção em vez de ser um retângulo encaixado. */
+    /* Fotos de composição de "Formação" e "Artigos": ocupam o espaço livre
+       ao lado do cabeçalho de cada seção e se dissolvem no fundo (máscara).
+       Abaixo de 901px viram faixa curta sob o subtítulo. */
+    #formacao > .container { position: relative; z-index: 1; }
+    .hdr-photo { margin: 0; pointer-events: none; }
+    .hdr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #formacao .areas-header, #conteudo .content-header { position: relative; }
+    .hdr-photo {
+      position: relative;
+      width: 100%; height: 140px; margin-top: 14px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 70%, transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 70%, transparent 100%);
+    }
+    .hdr-photo img { object-position: 60% 22%; }
+    .art-photo img { object-position: 28% 40%; }
+    #conteudo .content-header { overflow: hidden; }
+    @media (min-width: 901px) {
+      .hdr-photo {
+        position: absolute; top: -6px; right: 0;
+        width: min(42%, 470px); height: calc(100% + 40px); margin: 0;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+        -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to right, transparent 0, #000 42%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+                mask-composite: intersect;
+      }
+      .hdr-photo img { object-position: 55% 45%; }
+      .art-photo { width: min(46%, 520px); top: 0; height: 100%; }
+      .art-photo img { object-position: 30% 38%; }
+    }
+
+    .dif-photo {
+      position: relative;
+      margin: 24px 0 0;
+      height: 260px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+              mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+    }
+    .dif-photo img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 45% 40%;
+      display: block;
+    }
+
+    @media (min-width: 769px) {
+      .dif-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; }
+      .dif-layout > div:first-child, .dif-layout > .dif-list { grid-column: 1 / -1; }
+      .dif-photo {
+        margin: 56px 0 0; height: auto; min-height: 380px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+        -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+                mask-composite: intersect;
+      }
+      .dif-visual { max-width: none; }
+    }
+    @media (min-width: 1025px) {
+      .dif-layout { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 40px; }
+      .dif-visual { max-width: 560px; }
+    }
+
     @media (max-width: 1024px) { .dif-list { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .dif-list { grid-template-columns: 1fr; } }
 
@@ -776,7 +847,36 @@
     .dif-when ul li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
 
     /* ── PROCESSO ── */
-    #processo { background: var(--dark-2); }
+    #processo { background: var(--dark-2); position: relative; isolation: isolate; }
+    /* Fotografia de apoio de "Como funciona": ocupa a metade superior da
+       seção, dissolvida no ônix por máscara; um véu radial escurece o miolo
+       onde ficam título e subtítulo, preservando a leitura. */
+    #processo { padding-top: 290px; }
+    #processo::before {
+      content: "";
+      position: absolute; left: 0; right: 0; top: 0; height: 300px; z-index: -1;
+      background:
+        linear-gradient(to bottom, rgba(27,23,18,.4) 0, rgba(27,23,18,0) 35%),
+        url("assets/img/processo-assinatura.webp") 62% 32% / cover no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 56%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 56%, transparent 100%);
+              mask-composite: intersect;
+      pointer-events: none;
+    }
+    /* A partir de 1280px a foto vira lateral direita, atrás do cabeçalho. */
+    @media (min-width: 1280px) {
+      #processo { padding-top: 108px; }
+      #processo::before {
+        left: auto; right: 0; width: min(66%, 1000px); height: 440px;
+        background:
+          linear-gradient(to bottom, rgba(27,23,18,.4) 0, rgba(27,23,18,0) 30%),
+          url("assets/img/processo-assinatura.webp") 100% 30% / 128% auto no-repeat;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 26%, #000 62%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 50%, transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0, transparent 26%, #000 62%, #000 90%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 50%, transparent 100%);
+      }
+    }
+    #processo > .container { position: relative; z-index: 1; }
 
     .processo-header { text-align: center; max-width: 600px; margin: 0 auto; }
     .processo-header .section-tag { text-align: center; }
@@ -980,7 +1080,40 @@
     }
 
     /* ── CONTATO ── */
-    #contato { background: transparent; }
+    #contato { background: transparent; isolation: isolate; }
+    /* Fotografia do contato (estátua da Justiça em ambiente escuro).
+       Até 1279px: faixa no topo da seção, dissolvida no ônix, com o
+       conteúdo começando abaixo dela. A partir de 1280px: a estátua ocupa
+       a faixa livre entre a coluna de contato e o formulário. */
+    #contato { padding-top: 420px; }
+    #contato::before {
+      content: "";
+      position: absolute; left: 50%; width: 645px; margin-left: -322px; top: 0; height: 430px; z-index: -1;
+      background: url("assets/img/contato-justica.webp") 50% 0 / auto 100% no-repeat;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 62%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to right, transparent 0, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 62%, transparent 100%);
+              mask-composite: intersect;
+      pointer-events: none;
+    }
+    #contato > .container { position: relative; z-index: 1; }
+    @media (min-width: 1280px) {
+      #contato { padding-top: 136px; }
+      #contato::before {
+        top: 0; bottom: 0; height: auto; left: 0; right: 0; width: auto; margin-left: 0;
+        background:
+          linear-gradient(to right, rgba(20,17,13,.82) 0, rgba(20,17,13,.74) calc(50vw - 215px), rgba(20,17,13,0) calc(50vw - 120px)),
+          url("assets/img/contato-justica.webp") calc(50vw - 892px) 7% / 1300px auto no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 58%, transparent 80%), linear-gradient(to right, #000 0, #000 calc(50vw + 320px), transparent calc(50vw + 415px));
+        -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 58%, transparent 80%), linear-gradient(to right, #000 0, #000 calc(50vw + 320px), transparent calc(50vw + 415px));
+                mask-composite: intersect;
+      }
+      #contato .contato-layout { grid-template-columns: 380px minmax(0, 1fr) 540px; column-gap: 0; }
+      #contato .contato-layout > .contato-info { grid-column: 1; }
+      #contato .contato-layout > :last-child { grid-column: 3; }
+    }
+    #contato .contato-info { background: transparent; }
 
     .contato-layout {
       display: grid;
@@ -1606,10 +1739,23 @@
       #hero {
         min-height: 0;
         display: block;
+        /* faixa fotográfica fina acima do texto (decorativa), dissolvida no ônix */
+      }
+      #hero::before {
+        content: "";
+        position: absolute;
+        top: var(--nav-h); left: 0; right: 0;
+        height: 112px;
+        background:
+          linear-gradient(to bottom, rgba(20,17,13,.55) 0, rgba(20,17,13,0) 35%, rgba(20,17,13,0) 55%, var(--dark) 100%),
+          url("assets/img/hero-colunas-m.webp") 50% 50% / cover no-repeat;
+        pointer-events: none;
+      }
+      #hero {
         /* sem a foto de capa: texto começa logo abaixo da navbar. Os 40px
            de respiro viram 16px fora + 24px dentro da faixa tonal, então o
            texto fica exatamente na mesma altura de antes. */
-        padding-top: calc(var(--nav-h) + 16px);
+        padding-top: calc(var(--nav-h) + 108px);
       }
       .hero-copy {
         /* no tablet (768px) limita a medida de leitura a ~65 caracteres
@@ -1666,6 +1812,12 @@
       .dif-list { margin-top: 28px; gap: 28px 32px; padding-bottom: 32px; }
       .dif-text p { max-width: none; }
       .dif-visual { margin-top: 32px; max-width: none; }
+      .dif-photo { height: 330px; margin-top: 20px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+        -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(to right, transparent 0, #000 26%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
+                mask-composite: intersect; }
+      .dif-photo img { object-position: 45% 30%; }
       .dif-quote { font-size: 1.3rem; margin-bottom: 16px; }
       .dif-detail { margin-bottom: 24px; }
 
@@ -1689,6 +1841,19 @@
 
       /* ── Contato ── */
       #contato { padding-top: 24px; }
+      /* Foto do contato no celular: estátua em faixa no topo da seção,
+         dissolvida no ônix; o conteúdo começa abaixo dela. */
+      #contato { padding-top: 250px; }
+      #contato::before {
+        inset: 0 0 auto 0; width: auto; margin-left: 0; height: 330px;
+        background:
+          linear-gradient(to bottom, rgba(20,17,13,.35) 0, rgba(20,17,13,0) 60%),
+          url("assets/img/contato-justica-m.webp") 55% 22% / cover no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 62%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 62%, transparent 100%);
+      }
+      #processo { padding-top: 220px; }
+      #processo::before { height: 250px; background-position: 0 0, 62% 30%; }
       .contato-layout { grid-template-columns: 1fr; gap: 36px; }
       .contato-info { padding-top: 24px; } /* respiro interno da faixa tonal */
       .contato-list { margin-top: 24px; }
@@ -2167,6 +2332,9 @@
         <h2 class="section-title">Formação e<br>experiência institucional</h2>
       </div>
       <p class="section-subtitle">Conhecimento técnico construído em diferentes frentes do Direito e das instituições que o operam.</p>
+      <figure class="hdr-photo" aria-hidden="true">
+        <img src="assets/img/formacao-mesa.webp" alt="" width="1000" height="748" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div class="formacao-columns content-panel">
 
@@ -2259,6 +2427,10 @@
         </div>
       </div>
 
+      <figure class="dif-photo" aria-hidden="true">
+        <img src="assets/img/orientacao-justica.webp" alt="" width="900" height="818" loading="lazy" decoding="async">
+      </figure>
+
     </div>
   </div>
 </section>
@@ -2305,6 +2477,9 @@
         <h2 class="section-title">Artigos e casos<br>recentes</h2>
       </div>
       <p class="section-subtitle">Conteúdo prático para quem quer <strong class="hl">entender seus direitos</strong> antes de precisar de um advogado.</p>
+      <figure class="hdr-photo art-photo" aria-hidden="true">
+        <img src="assets/img/artigos-assinatura.webp" alt="" width="900" height="654" loading="lazy" decoding="async">
+      </figure>
     </div>
     <div class="content-grid">
       <a class="article-card featured" href="artigo-memphis-depay-corinthians.html">
