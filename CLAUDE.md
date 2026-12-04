@@ -1,5 +1,5 @@
 # Alisson Paz Advocacia — Site Institucional
-> Última atualização: 2026-12-04 | Base documentada: `origin/main` @ `fa7a8a6`
+> Última atualização: 2026-12-04 | Base documentada: `origin/main` @ `bf54a45`
 
 Este arquivo é **independente de computador**. Não registre aqui caminhos absolutos de nenhuma máquina (Windows, Linux ou nuvem).
 `AGENTS.md` é cópia idêntica deste arquivo: ao alterar um, atualize o outro.
@@ -72,7 +72,7 @@ Observações: o servidor de preview não aplica os cabeçalhos do `vercel.json`
 
 ---
 
-## Arquivos do Projeto (estado de `origin/main` @ `fa7a8a6`)
+## Arquivos do Projeto (estado de `origin/main` @ `bf54a45`)
 
 **Páginas indexáveis** (todas no `sitemap.xml`):
 
@@ -101,6 +101,7 @@ Observações: o servidor de preview não aplica os cabeçalhos do `vercel.json`
 | Arquivo | Descrição |
 |---------|-----------|
 | `assets/base.css`, `assets/site.js` | CSS e JS compartilhados |
+| `assets/img/*.webp` | Fotografias institucionais da `index.html` (8 arquivos WebP): `hero-colunas`, `hero-colunas-m` (Hero, desktop/mobile), `formacao-mesa` (Formação), `orientacao-justica` (bloco "O momento de buscar orientação…"), `processo-assinatura` (Como funciona), `artigos-assinatura` (cabeçalho de Artigos; os cards seguem com imagens do Unsplash), `contato-justica`, `contato-justica-m` (fundo do Contato, desktop/mobile). Aplicadas só por CSS/`<figure>` decorativo; "Como posso ajudá-lo?" não tem foto |
 | `assets/fonts/*.woff2` + `assets/fonts/licenses/` | Fontes auto-hospedadas (Cinzel, Cormorant Garamond, Manrope, Instrument Sans) e licenças OFL |
 | `sitemap.xml`, `robots.txt` | SEO |
 | `vercel.json` | Cabeçalhos/CSP |
