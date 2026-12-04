@@ -1,5 +1,59 @@
 # Alisson Paz Advocacia — Site Institucional
-> Última atualização: 2026-06-05 | Commit: `3e180bd`
+> Última atualização: 2026-12-04 | Base documentada: `origin/main` @ `fa7a8a6`
+
+Este arquivo é **independente de computador**. Não registre aqui caminhos absolutos de nenhuma máquina (Windows, Linux ou nuvem).
+`AGENTS.md` é cópia idêntica deste arquivo: ao alterar um, atualize o outro.
+
+---
+
+## Regras de ouro do ambiente
+
+1. **Raiz do projeto:** sempre descubra por `git rev-parse --show-toplevel`. Não presuma caminho.
+2. **Repositório oficial:** `AlissonPazAdvogado/alissonpaz-advogado` (`origin` deve apontar para ele; se apontar para outro, pare).
+3. **Fonte de verdade:** `origin/main`.
+4. **Produção:** `https://www.alissonpazadv.com.br/`, publicada pela Vercel a partir da `main`. Merge na `main` = deploy em produção.
+5. **Antes de qualquer tarefa:** `git fetch origin`.
+6. **Antes de alterar qualquer arquivo:** conferir a relação entre `HEAD` e `origin/main` e informar o resultado (igual, atrás, à frente ou divergente).
+
+```bash
+git rev-parse --show-toplevel
+git remote -v
+git fetch origin
+git status -sb
+git rev-list --left-right --count HEAD...origin/main   # "à-frente  atrás"
+```
+
+---
+
+## Fluxo Git padrão
+
+Não trabalhar diretamente na `main` para alterações novas. Não fazer commit em branch de sessão (`claude/...`) só por conveniência.
+
+1. `git fetch origin`
+2. Criar branch nova **a partir de `origin/main`**: `git switch -c <tipo>/<assunto> origin/main`
+   (tipos usados no histórico: `feat/`, `fix/`, `style/`, `perf/`, `security/`, `infra/`)
+3. Implementar.
+4. Validar localmente (ver *Preview local*).
+5. Commit **somente dos arquivos relacionados**: `git add <arquivo1> <arquivo2>` e `git commit`.
+6. Push normal: `git push -u origin <branch>`.
+7. Abrir PR para `main`.
+8. Merge somente após aprovação do Dr. Alisson.
+
+**Proibido:** `git add .` e `git add -A`; force push (`--force`, `--force-with-lease`) sem autorização expressa; push direto na `main`.
+
+---
+
+## Preview local
+
+Site estático: sem Node, sem build, sem dependências. Servir a **raiz do repositório** na porta 8723:
+
+```bash
+cd "$(git rev-parse --show-toplevel)" && python3 -m http.server 8723
+```
+
+URL: **http://localhost:8723/**
+
+Observações: o servidor de preview não aplica os cabeçalhos do `vercel.json` (CSP, HSTS etc.); a validação de CSP só é fiel na Vercel. Nenhum arquivo de configuração local (`.claude/`, `.codex/`, `.tools/`, `graphify-out/`) é necessário para o site funcionar.
 
 ---
 
@@ -7,32 +61,56 @@
 
 | Item | Valor |
 |------|-------|
-| **Domínio** | https://www.alissonpazadv.com.br |
+| **Domínio** | https://www.alissonpazadv.com.br (também `alissonpazadv.com.br`) |
 | **GitHub** | https://github.com/AlissonPazAdvogado/alissonpaz-advogado |
-| **Repo local** | `C:\Users\allis\OneDrive\Alisson - Pessoal\Área de Trabalho\Alisson\Site\` |
 | **Vercel Project ID** | `prj_iTTWr3phhsXG7HGI6ZFciTB1jmjz` |
 | **Vercel Team ID** | `team_prUTVoTIIfgX0kukpuWNJ9Yo` |
-| **Deploy** | Push para `main` → Vercel auto-deploys (~1 min) |
+| **Deploy** | Merge/push na `main` → Vercel publica em produção (~1 min) |
+| **Config Vercel** | `vercel.json` (cabeçalhos de segurança + CSP com hashes sha256 de scripts inline) |
+
+**Atenção CSP:** o `vercel.json` autoriza scripts inline por hash e `font-src 'self'`. Alterar qualquer `<script>` inline ou carregar recurso externo novo exige ajustar a CSP, ou o recurso é bloqueado em produção.
 
 ---
 
-## Arquivos do Projeto
+## Arquivos do Projeto (estado de `origin/main` @ `fa7a8a6`)
+
+**Páginas indexáveis** (todas no `sitemap.xml`):
 
 | Arquivo | Descrição |
 |---------|-----------|
 | `index.html` | Página principal |
-| `obrigado.html` | Confirmação de formulário |
-| `artigo-guarda-pensao.html` | Artigo família (guarda e pensão) |
+| `advocacia-criminal.html` | Landing de Advocacia Criminal |
+| `artigo-memphis-depay-corinthians.html` | Artigo (penal/desportivo) |
+| `artigo-lei-15397-codigo-penal.html` | Artigo (Lei 15.397 / Código Penal) |
 | `artigo-transacao-penal.html` | Artigo penal (transação penal) |
 | `artigo-negativacao-indevida.html` | Artigo consumidor (negativação) |
+| `artigo-guarda-pensao.html` | Artigo família (guarda e pensão) |
 | `artigo-vazamento-dados.html` | Artigo digital/LGPD (vazamento) |
-| `ARTIGO-PADRAO.md` | Template para novos artigos |
-| `favicon.ico` | ICO oficial da marca (16/32/48px originais) |
-| `favicon.svg` | SVG do escudo (para browser moderno) |
-| `favicon-48x48.png` | Extraído do ICO original |
-| `favicon-192x192.png` | Escalado do 48px (Android/Chrome) |
-| `favicon-512x512.png` | Escalado do 48px (Google/PWA) |
-| `apple-touch-icon.png` | 180x180 (iOS) |
+| `politica-de-privacidade.html` | Política de privacidade |
+| `termos-de-uso.html` | Termos de uso |
+
+**Páginas `noindex, nofollow`** (fora do sitemap):
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `obrigado.html` | Confirmação de formulário |
+| `alisson-paz-ads-manager.html` | Página interna de apoio a Ads |
+
+**Assets e SEO:**
+
+| Arquivo | Descrição |
+|---------|-----------|
+| `assets/base.css`, `assets/site.js` | CSS e JS compartilhados |
+| `assets/fonts/*.woff2` + `assets/fonts/licenses/` | Fontes auto-hospedadas (Cinzel, Cormorant Garamond, Manrope, Instrument Sans) e licenças OFL |
+| `sitemap.xml`, `robots.txt` | SEO |
+| `vercel.json` | Cabeçalhos/CSP |
+| `hero-bg.jpg/.webp`, `hero-slide-1-logo-wall.webp`, `hero-slide-2-standing.webp`, `hero-slide-3-seated.webp` | Imagens do hero |
+| `foto-advogado.jpg`, `brasao_alisson_paz.png`, `logo-preta.png` | Foto e marca |
+| `favicon.ico`, `favicon.svg`, `favicon.png`, `favicon-32x32.png`, `favicon-48x48.png`, `favicon-192x192.png`, `favicon-512x512.png`, `apple-touch-icon.png` | Favicons |
+
+**Documentação:** `CLAUDE.md`, `AGENTS.md`, `ARTIGO-PADRAO.md` (template de novos artigos), `AUDIT_SITE_2026-09.md`, `AUDIT_SECONDARY_PAGES_2026-09.md`, `AUDIT_ADS_GA4_2026-09.md` (auditorias de 2026-09).
+
+Ao criar página nova: atualizar `sitemap.xml` e esta lista.
 
 ---
 
@@ -55,19 +133,14 @@
 }
 ```
 
-**Fontes:**
+**Fontes** (auto-hospedadas em `assets/fonts/`; **não** usar Google Fonts, a CSP bloqueia):
 - `Cinzel` → logo/navbar (ALISSON PAZ · Advogado) + títulos institucionais
-- `Cormorant Garamond` → h1–h4, títulos de seção
-- `Manrope` → corpo, UI (font-weight: 300)
-
-**Import Google Fonts:**
-```
-family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600
-```
+- `Cormorant Garamond` → títulos de seção
+- `Manrope` / `Instrument Sans` → corpo e UI (conferir qual cada página usa no próprio CSS)
 
 ---
 
-## Analytics (todas as 6 páginas)
+## Analytics (todas as 12 páginas HTML)
 
 ```html
 <!-- No <head> — Google Analytics 4 -->
@@ -143,13 +216,15 @@ family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0
 2. **Hero** — foto do advogado, título Cormorant Garamond, kicker "Advocacia Estratégica"
    - Título: *"Defesa técnica, responsável e orientada pela **melhor estratégia jurídica**."*
    - Subtítulo: *"Com atuação em Advocacia Criminal, Direito do Consumidor, Direito Digital, Direito Cível e Direito de Família, o escritório presta assessoria jurídica com ética, discrição e rigor técnico."*
-3. **#mapa** — mapa + info de localização
-4. **#atuacao** — 5 abas: Direito Penal | Consumidor | Digital & LGPD | Cível & Contratos | Família & Inventários
+3. **#atuacao** — áreas de atuação (abas)
+4. **#formacao** — formação
 5. **#diferenciais** — lista de diferenciais + quote
-6. **#processo** — 3 passos (Como funciona)
-7. **#conteudo** — 4 cards de artigos
+6. **#processo** — como funciona
+7. **#conteudo** — 6 cards de artigos
 8. **#contato** — formulário + info
 9. **Footer** — logo lockup SVG + links + OAB/PR 119.985
+
+> Seções conferidas contra os `id` de `<section>` do `index.html` em `fa7a8a6`. Em dúvida, vale o código.
 
 ---
 
@@ -204,12 +279,6 @@ body::before {
 
 ---
 
-## Como Fazer Deploy
+## Como publicar
 
-```bash
-cd "C:\Users\allis\OneDrive\Alisson - Pessoal\Área de Trabalho\Alisson\Site"
-git add <arquivos>
-git commit -m "descrição"
-git push origin main
-# Vercel deploya automaticamente em ~1 min
-```
+Não há deploy manual. Siga o *Fluxo Git padrão* acima; a publicação ocorre quando o PR é mergeado na `main` e a Vercel conclui o deploy. Conferir depois em https://www.alissonpazadv.com.br/.
